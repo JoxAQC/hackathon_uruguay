@@ -25,6 +25,7 @@ export function ResultsChatbot() {
 
   useEffect(() => {
     const fetchInitialAnalysis = async () => {
+      setIsLoading(true);
       try {
         const result = await generateInitialAnalysis({
           totalCost: metricsData.totalCost,
@@ -37,9 +38,10 @@ export function ResultsChatbot() {
         toast({
           variant: 'destructive',
           title: 'Error de Análisis Inicial',
-          description: 'No se pudo generar el resumen inicial.',
+          description: 'No se pudo generar el resumen inicial. Por favor, intenta de nuevo más tarde.',
         });
-        setMessages([{ role: 'assistant', content: 'Hola, ¿en qué puedo ayudarte con tu análisis?' }]);
+        // Set a more informative error message if the analysis fails
+        setMessages([{ role: 'assistant', content: 'Lo siento, no pude generar el análisis inicial en este momento. Aún puedes hacerme preguntas sobre las métricas.' }]);
       } finally {
         setIsLoading(false);
       }
@@ -104,6 +106,12 @@ export function ResultsChatbot() {
       <CardContent className="flex-grow flex flex-col p-0">
         <ScrollArea className="flex-grow p-4 md:p-6" ref={scrollAreaRef}>
           <div className="space-y-4">
+            {isLoading && messages.length === 0 && (
+               <div className="flex flex-col items-center justify-center text-center text-muted-foreground p-8">
+                  <Loader2 className="w-8 h-8 animate-spin text-primary mb-4" />
+                  <p>Generando análisis inicial...</p>
+              </div>
+            )}
             {messages.map((message, index) => (
               <div
                 key={index}
@@ -133,12 +141,6 @@ export function ResultsChatbot() {
                   <div className="max-w-[85%] rounded-lg px-3 py-2 text-sm bg-secondary">
                       <Loader2 className="w-5 h-5 animate-spin text-primary" />
                   </div>
-              </div>
-            )}
-             {isLoading && messages.length === 0 && (
-               <div className="flex flex-col items-center justify-center text-center text-muted-foreground p-8">
-                  <Loader2 className="w-8 h-8 animate-spin text-primary mb-4" />
-                  <p>Generando análisis inicial...</p>
               </div>
             )}
           </div>
