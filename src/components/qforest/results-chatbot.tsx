@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Bot, Loader2, Send } from 'lucide-react';
+import { Bot, Loader2, Send, User } from 'lucide-react';
 import { analyzeReforestationData, AnalyzeReforestationDataInput } from '@/ai/flows/analyze-reforestation-data';
+import { generateInitialAnalysis } from '@/ai/flows/generate-initial-analysis';
 import metricsData from '@/data/metrics.json';
 import { useToast } from '@/hooks/use-toast';
 
@@ -18,12 +19,45 @@ type Message = {
 export function ResultsChatbot() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const fetchInitialAnalysis = async () => {
+      try {
+        const result = await generateInitialAnalysis(metricsData);
+        setMessages([{ role: 'assistant', content: result.analysis }]);
+      } catch (error) {
+        console.error("Initial analysis error:", error);
+        toast({
+          variant: 'destructive',
+          title: 'Error de Análisis Inicial',
+          description: 'No se pudo generar el resumen inicial.',
+        });
+        setMessages([{ role: 'assistant', content: 'Hola, ¿en qué puedo ayudarte con tu análisis?' }]);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchInitialAnalysis();
+  }, [toast]);
+  
+  useEffect(() => {
+    if (scrollAreaRef.current) {
+        // Use `lastElementChild` to scroll to the newest message
+        const lastElement = scrollAreaRef.current.querySelector<HTMLDivElement>(':scope > div > div:last-child');
+        if (lastElement) {
+            lastElement.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+  }, [messages]);
+
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!input.trim()) return;
+    if (!input.trim() || isLoading) return;
 
     const userMessage: Message = { role: 'user', content: input };
     setMessages((prev) => [...prev, userMessage]);
@@ -45,15 +79,15 @@ export function ResultsChatbot() {
         title: 'Error del Chatbot',
         description: 'No se pudo obtener una respuesta. Inténtalo de nuevo.',
       });
-      // Remove the user's message if the API call fails
-      setMessages(prev => prev.slice(0, prev.length - 1));
+      const assistantMessage: Message = { role: 'assistant', content: "Lo siento, tuve un problema para responder. Por favor, intenta de nuevo." };
+      setMessages((prev) => [...prev, assistantMessage]);
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <Card className="shadow-lg bg-card h-[400px] flex flex-col">
+    <Card className="shadow-lg bg-card h-[500px] flex flex-col">
       <CardHeader>
         <CardTitle className="flex items-center">
           <Bot className="mr-2 h-6 w-6 text-primary" />
@@ -64,33 +98,43 @@ export function ResultsChatbot() {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex-grow flex flex-col p-0">
-        <ScrollArea className="flex-grow p-6">
+        <ScrollArea className="flex-grow p-4 md:p-6" ref={scrollAreaRef}>
           <div className="space-y-4">
             {messages.map((message, index) => (
               <div
                 key={index}
-                className={`flex items-end gap-2 ${
+                className={`flex items-start gap-3 ${
                   message.role === 'user' ? 'justify-end' : 'justify-start'
                 }`}
               >
-                {message.role === 'assistant' && <Bot className="w-6 h-6 text-primary flex-shrink-0" />}
+                {message.role === 'assistant' ? (
+                  <Bot className="w-6 h-6 text-primary flex-shrink-0" />
+                ) : (
+                  <User className="w-6 h-6 text-muted-foreground flex-shrink-0" />
+                )}
                 <div
-                  className={`max-w-[80%] rounded-lg px-3 py-2 text-sm ${
+                  className={`max-w-[85%] rounded-lg px-3 py-2 text-sm ${
                     message.role === 'user'
                       ? 'bg-primary text-primary-foreground'
-                      : 'bg-secondary'
+                      : 'bg-secondary text-secondary-foreground'
                   }`}
                 >
                   {message.content}
                 </div>
               </div>
             ))}
-            {isLoading && (
-               <div className="flex items-end gap-2 justify-start">
+            {isLoading && messages.length > 0 && (
+               <div className="flex items-start gap-3 justify-start">
                   <Bot className="w-6 h-6 text-primary flex-shrink-0" />
-                  <div className="max-w-[80%] rounded-lg px-3 py-2 text-sm bg-secondary">
-                      <Loader2 className="w-5 h-5 animate-spin" />
+                  <div className="max-w-[85%] rounded-lg px-3 py-2 text-sm bg-secondary">
+                      <Loader2 className="w-5 h-5 animate-spin text-primary" />
                   </div>
+              </div>
+            )}
+             {isLoading && messages.length === 0 && (
+               <div className="flex flex-col items-center justify-center text-center text-muted-foreground p-8">
+                  <Loader2 className="w-8 h-8 animate-spin text-primary mb-4" />
+                  <p>Generando análisis inicial...</p>
               </div>
             )}
           </div>
@@ -102,6 +146,7 @@ export function ResultsChatbot() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ej: ¿Cuál es el costo total?"
               disabled={isLoading}
+              className="bg-secondary/40"
             />
             <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
               <Send className="h-4 w-4" />

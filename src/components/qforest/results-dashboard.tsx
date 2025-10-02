@@ -1,22 +1,34 @@
 "use client";
 
 import * as React from 'react';
-import { useState } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Download, RefreshCw } from 'lucide-react';
+import { Download, RefreshCw, DollarSign, Leaf, Target, Percent } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import metricsData from '@/data/metrics.json';
 import { useToast } from '@/hooks/use-toast';
-import { HeadlineGenerator } from '@/components/qforest/headline-generator';
-import { MetricsChart } from '@/components/qforest/metrics-chart';
 import { ResultsChatbot } from '@/components/qforest/results-chatbot';
-
 
 interface ResultsDashboardProps {
   onRestart: () => void;
 }
+
+const MetricCard = ({ icon, title, value, unit }: { icon: React.ReactNode; title: string; value: string | number; unit: string; }) => (
+    <Card className="bg-card/60 border-none shadow-lg backdrop-blur-sm">
+        <CardContent className="flex flex-col items-center justify-center p-6 text-center">
+            <div className="text-primary mb-3">
+                {React.cloneElement(icon as React.ReactElement, { className: 'h-10 w-10' })}
+            </div>
+            <p className="text-4xl font-bold text-foreground">
+                {typeof value === 'number' ? value.toLocaleString() : value}
+                <span className="text-lg font-medium text-muted-foreground ml-1">{unit}</span>
+            </p>
+            <p className="text-sm font-semibold text-muted-foreground mt-1">{title}</p>
+        </CardContent>
+    </Card>
+);
+
 
 export function ResultsDashboard({ onRestart }: ResultsDashboardProps) {
   const { toast } = useToast();
@@ -42,8 +54,8 @@ export function ResultsDashboard({ onRestart }: ResultsDashboardProps) {
     link.click();
     document.body.removeChild(link);
     toast({
-      title: "Export Successful",
-      description: "Your metrics have been downloaded as a CSV file.",
+      title: "Exportación Exitosa",
+      description: "Tus métricas se han descargado como un archivo CSV.",
     });
   };
 
@@ -92,23 +104,17 @@ export function ResultsDashboard({ onRestart }: ResultsDashboardProps) {
             </CardContent>
           </Card>
           
-          <HeadlineGenerator />
+           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <MetricCard icon={<DollarSign />} title="Costo Total" value={metricsData.totalCost} unit="USD" />
+              <MetricCard icon={<Leaf />} title="Impacto CO2" value={metricsData.potentialCO2Impact} unit="Tons" />
+              <MetricCard icon={<Target />} title="Áreas Optimizadas" value={metricsData.optimizedAreas} unit="Áreas" />
+              <MetricCard icon={<Percent />} title="Eficiencia" value={metricsData.efficiency} unit="%" />
+          </div>
 
         </div>
 
         <div className="lg:col-span-2 space-y-6">
-          <Card className="shadow-lg bg-card">
-            <CardHeader>
-              <CardTitle>Métricas Clave</CardTitle>
-              <CardDescription>Estimaciones de impacto y costo.</CardDescription>
-            </CardHeader>
-            <CardContent className="h-[300px]">
-             <MetricsChart data={metricsData} />
-            </CardContent>
-          </Card>
-          
           <ResultsChatbot />
-          
         </div>
       </div>
     </div>
