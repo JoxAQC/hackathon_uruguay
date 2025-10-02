@@ -10,6 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { googleAI } from '@genkit-ai/google-genai';
 
 const GenerateInitialAnalysisInputSchema = z.object({
   totalCost: z.number().describe('The total cost of the reforestation project in USD.'),
@@ -31,6 +32,7 @@ const analysisPrompt = ai.definePrompt({
   name: 'initialAnalysisPrompt',
   input: {schema: GenerateInitialAnalysisInputSchema},
   output: {schema: GenerateInitialAnalysisOutputSchema},
+  model: googleAI.model('gemini-2.5-flash'),
   prompt: `You are an AI assistant for QForest, providing an initial analysis of a reforestation project.
 Based on the following metrics, generate a summary and a recommendation.
 

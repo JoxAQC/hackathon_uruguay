@@ -10,6 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { googleAI } from '@genkit-ai/google-genai';
 
 const MetricsSchema = z.object({
   totalCost: z.number().describe('The total cost of the reforestation project in USD.'),
@@ -38,6 +39,7 @@ const chatPrompt = ai.definePrompt({
   name: 'reforestationChatPrompt',
   input: {schema: AnalyzeReforestationDataInputSchema},
   output: {schema: AnalyzeReforestationDataOutputSchema},
+  model: googleAI.model('gemini-2.5-flash'),
   prompt: `You are an AI assistant for QForest, specializing in analyzing reforestation project data. Your goal is to answer user questions clearly and concisely based on the provided metrics.
 
 Here are the metrics for the current project analysis:
