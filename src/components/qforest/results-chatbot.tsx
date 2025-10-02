@@ -26,7 +26,11 @@ export function ResultsChatbot() {
   useEffect(() => {
     const fetchInitialAnalysis = async () => {
       try {
-        const result = await generateInitialAnalysis(metricsData);
+        const result = await generateInitialAnalysis({
+          totalCost: metricsData.totalCost,
+          potentialCO2Impact: metricsData.potentialCO2Impact,
+          optimizedAreas: metricsData.optimizedAreas,
+        });
         setMessages([{ role: 'assistant', content: result.analysis }]);
       } catch (error) {
         console.error("Initial analysis error:", error);
