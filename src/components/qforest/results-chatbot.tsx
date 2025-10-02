@@ -24,6 +24,7 @@ export function ResultsChatbot() {
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // This single effect handles the initial analysis generation on mount.
     const fetchInitialAnalysis = async () => {
       setIsLoading(true);
       try {
@@ -40,7 +41,6 @@ export function ResultsChatbot() {
           title: 'Error de Análisis Inicial',
           description: 'No se pudo generar el resumen inicial. Por favor, intenta de nuevo más tarde.',
         });
-        // Set a more informative error message if the analysis fails
         setMessages([{ role: 'assistant', content: 'Lo siento, no pude generar el análisis inicial en este momento. Aún puedes hacerme preguntas sobre las métricas.' }]);
       } finally {
         setIsLoading(false);
@@ -51,11 +51,11 @@ export function ResultsChatbot() {
   }, [toast]);
   
   useEffect(() => {
+    // This effect scrolls to the bottom of the chat on new messages.
     if (scrollAreaRef.current) {
-        // Use `lastElementChild` to scroll to the newest message
-        const lastElement = scrollAreaRef.current.querySelector<HTMLDivElement>(':scope > div > div:last-child');
-        if (lastElement) {
-            lastElement.scrollIntoView({ behavior: 'smooth' });
+        const viewport = scrollAreaRef.current.querySelector<HTMLDivElement>('div');
+        if (viewport) {
+          viewport.scrollTop = viewport.scrollHeight;
         }
     }
   }, [messages]);
