@@ -41,27 +41,29 @@ export default function AnalysisPage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center p-4 sm:p-8">
-      <div className="w-full max-w-6xl mx-auto">
-        <header className="text-center mb-8 relative">
-            <Link href="/" className="absolute left-0 top-1/2 -translate-y-1/2">
-                <Button variant="outline" size="icon">
-                    <HomeIcon className="h-4 w-4" />
-                    <span className="sr-only">Volver a la bienvenida</span>
-                </Button>
+    <main className="flex min-h-screen flex-col items-center bg-secondary/30 p-4 sm:p-8">
+      <div className="w-full max-w-7xl mx-auto">
+        <header className="flex justify-between items-center mb-8">
+            <Link href="/" className="flex items-center gap-3">
+              <div className="p-2 bg-background rounded-lg shadow-sm">
+                <Leaf className="w-8 h-8 text-primary" />
+              </div>
+              <h1 className="text-4xl font-headline tracking-tight text-foreground hidden sm:block">
+                QForest
+              </h1>
             </Link>
-          <div className="inline-flex items-center gap-3 mb-2">
-            <Leaf className="w-10 h-10 text-primary" />
-            <h1 className="text-5xl font-headline tracking-tight text-foreground">
-              QForest
-            </h1>
-          </div>
-          <p className="text-lg text-muted-foreground font-body">
+          <p className="text-lg text-muted-foreground font-body hidden md:block">
             Análisis de Impacto de Reforestación Potenciado por IA
           </p>
+            <Link href="/" className="">
+                <Button variant="outline" className="bg-background">
+                    <HomeIcon className="h-4 w-4 sm:mr-2" />
+                    <span className="hidden sm:inline">Volver a la bienvenida</span>
+                </Button>
+            </Link>
         </header>
 
-        <Card className="w-full shadow-lg border-2 border-primary/10">
+        <Card className="w-full shadow-lg border-none bg-card/80 backdrop-blur-lg">
           <CardContent className="p-4 sm:p-8">
             {renderStep()}
           </CardContent>

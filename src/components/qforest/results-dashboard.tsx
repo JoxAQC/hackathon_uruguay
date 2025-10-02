@@ -82,7 +82,7 @@ export function ResultsDashboard({ onRestart }: ResultsDashboardProps) {
           <h2 className="text-3xl font-headline">Paso 3: Tu Reporte de Reforestación</h2>
           <p className="text-muted-foreground">Aquí están los resultados de tu análisis.</p>
         </div>
-        <Button variant="outline" onClick={onRestart} className="mt-4 sm:mt-0">
+        <Button variant="outline" onClick={onRestart} className="mt-4 sm:mt-0 bg-background">
           <RefreshCw className="mr-2 h-4 w-4" />
           Comenzar Nuevo Análisis
         </Button>
@@ -90,7 +90,7 @@ export function ResultsDashboard({ onRestart }: ResultsDashboardProps) {
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
         <div className="lg:col-span-3 space-y-8">
-          <Card className="shadow-lg">
+          <Card className="shadow-lg bg-card">
             <CardHeader>
               <CardTitle>Mapa Procesado</CardTitle>
               <CardDescription>Las áreas resaltadas están optimizadas para la reforestación.</CardDescription>
@@ -114,7 +114,7 @@ export function ResultsDashboard({ onRestart }: ResultsDashboardProps) {
             </CardContent>
           </Card>
 
-          <Card className="shadow-lg">
+          <Card className="shadow-lg bg-card">
             <CardHeader>
               <CardTitle className="flex items-center">
                 <Bot className="mr-2 h-6 w-6 text-primary"/> Titular Potenciado por IA
@@ -129,7 +129,7 @@ export function ResultsDashboard({ onRestart }: ResultsDashboardProps) {
                   value={clientMission}
                   onChange={(e) => setClientMission(e.target.value)}
                   placeholder="Introduce la misión ambiental de tu organización..."
-                  className="mt-2"
+                  className="mt-2 bg-secondary/40"
                 />
               </div>
               <Button onClick={handleGenerateHeadline} disabled={isGenerating}>
@@ -137,7 +137,7 @@ export function ResultsDashboard({ onRestart }: ResultsDashboardProps) {
                 Generar Titular
               </Button>
               {headline && (
-                <div className="p-4 bg-secondary/50 rounded-lg border border-primary/20">
+                <div className="p-4 bg-secondary/50 rounded-lg border">
                   <p className="text-lg font-medium text-foreground text-center">"{headline}"</p>
                 </div>
               )}
@@ -146,7 +146,7 @@ export function ResultsDashboard({ onRestart }: ResultsDashboardProps) {
         </div>
 
         <div className="lg:col-span-2 space-y-6">
-          <Card className="shadow-lg">
+          <Card className="shadow-lg bg-card">
             <CardHeader>
               <CardTitle>Métricas Clave</CardTitle>
               <CardDescription>Estimaciones de impacto y costo.</CardDescription>
@@ -169,7 +169,7 @@ export function ResultsDashboard({ onRestart }: ResultsDashboardProps) {
 }
 
 const MetricCard = ({ icon, title, value }: { icon: React.ReactNode; title: string; value: string }) => (
-  <Card className="flex flex-col items-center justify-center p-4 text-center bg-secondary/30">
+  <Card className="flex flex-col items-center justify-center p-4 text-center bg-secondary/30 hover:bg-secondary/50 transition-colors">
     <div className="text-primary mb-2">{React.cloneElement(icon as React.ReactElement, { className: 'h-8 w-8' })}</div>
     <p className="text-sm font-semibold text-muted-foreground">{title}</p>
     <p className="text-2xl font-bold text-foreground">{value}</p>

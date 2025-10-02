@@ -47,12 +47,12 @@ export function FileUpload({ onStartAnalysis }: FileUploadProps) {
         <div className="flex flex-col justify-center items-center gap-4">
           <label
             htmlFor="file-upload"
-            className="relative flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-lg cursor-pointer bg-secondary/50 hover:bg-secondary"
+            className="relative flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-lg cursor-pointer bg-secondary/50 hover:bg-secondary transition-colors"
           >
             <div className="flex flex-col items-center justify-center pt-5 pb-6">
-              <UploadCloud className="w-10 h-10 mb-3 text-muted-foreground" />
+              <UploadCloud className="w-10 h-10 mb-3 text-primary" />
               <p className="mb-2 text-sm text-muted-foreground">
-                <span className="font-semibold">Haz clic para subir</span> o arrastra y suelta
+                <span className="font-semibold text-foreground">Haz clic para subir</span> o arrastra y suelta
               </p>
               <p className="text-xs text-muted-foreground">PNG o JPG</p>
             </div>
@@ -61,13 +61,13 @@ export function FileUpload({ onStartAnalysis }: FileUploadProps) {
           
           {file && (
             <div className="flex items-center gap-2 p-2 rounded-md bg-secondary text-secondary-foreground w-full">
-              <FileImage className="w-5 h-5" />
+              <FileImage className="w-5 h-5 text-primary" />
               <span className="text-sm font-medium truncate">{file.name}</span>
             </div>
           )}
         </div>
 
-        <Card className="overflow-hidden shadow-lg">
+        <Card className="overflow-hidden shadow-lg bg-card">
           <CardHeader>
             <CardTitle>Vista Previa de la Imagen</CardTitle>
             <CardDescription>Esta es el área a analizar.</CardDescription>
@@ -88,7 +88,7 @@ export function FileUpload({ onStartAnalysis }: FileUploadProps) {
 
       <Button
         size="lg"
-        className="mt-12 group"
+        className="mt-12 group shadow-lg shadow-primary/20"
         onClick={onStartAnalysis}
         disabled={!file}
       >

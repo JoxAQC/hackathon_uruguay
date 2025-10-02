@@ -3,8 +3,8 @@
     {
       "id": "reforestation-area",
       "description": "Satellite image of a forest area for reforestation analysis.",
-      "imageUrl": "https://images.unsplash.com/photo-1620052583769-c77e7c7c2841?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmb3Jlc3QlMjBzYXRlbGxpdGV8ZW58MHx8fHwxNzU5NDE3MDE5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "forest satellite"
+      "imageUrl": "https://images.unsplash.com/photo-1518934440147-5a55191b7cbf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhZXJpYWwlMjBmb3Jlc3R8ZW58MHx8fHwxNzYwMzMwMzYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "aerial forest"
     }
   ]
 }
