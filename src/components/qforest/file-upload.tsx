@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { UploadCloud, FileImage, PlayCircle } from "lucide-react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useToast } from "@/hooks/use-toast";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 interface FileUploadProps {
   onStartAnalysis: () => void;
@@ -14,14 +14,16 @@ interface FileUploadProps {
 
 export function FileUpload({ onStartAnalysis }: FileUploadProps) {
   const [file, setFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const { toast } = useToast();
   const forestImage = PlaceHolderImages.find(img => img.id === 'reforestation-area');
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const selectedFile = e.target.files[0];
-      if (["image/png", "image/jpeg"].includes(selectedFile.type)) {
+      if (["image/png", "image/jpeg", "image/jpg"].includes(selectedFile.type)) {
         setFile(selectedFile);
+        setPreviewUrl(URL.createObjectURL(selectedFile));
         toast({
           title: "Imagen Seleccionada",
           description: `Has seleccionado ${selectedFile.name}.`,
@@ -35,6 +37,15 @@ export function FileUpload({ onStartAnalysis }: FileUploadProps) {
       }
     }
   };
+
+  useEffect(() => {
+    // Clean up the object URL to avoid memory leaks
+    return () => {
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+      }
+    };
+  }, [previewUrl]);
 
   return (
     <div className="flex flex-col items-center text-center p-4">
@@ -72,17 +83,15 @@ export function FileUpload({ onStartAnalysis }: FileUploadProps) {
             <CardTitle>Vista Previa de la Imagen</CardTitle>
             <CardDescription>Esta es el área a analizar.</CardDescription>
           </CardHeader>
-          {forestImage && (
-             <div className="relative aspect-[4/3] w-full">
-                <Image
-                    src={forestImage.imageUrl}
-                    alt={forestImage.description}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={forestImage.imageHint}
-                />
-            </div>
-          )}
+           <div className="relative aspect-[4/3] w-full bg-secondary/30">
+              <Image
+                  src={previewUrl || forestImage?.imageUrl || 'https://placehold.co/800x600'}
+                  alt={previewUrl ? "Vista previa de la imagen subida" : forestImage?.description || "Área de reforestación"}
+                  fill
+                  className="object-cover"
+                  data-ai-hint={forestImage?.imageHint}
+              />
+          </div>
         </Card>
       </div>
 
