@@ -78,12 +78,12 @@ export function ResultsDashboard({ onRestart }: ResultsDashboardProps) {
     <div className="p-4">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8">
         <div>
-          <h2 className="text-3xl font-headline">Step 3: Your Reforestation Report</h2>
-          <p className="text-muted-foreground">Here are the results of your analysis.</p>
+          <h2 className="text-3xl font-headline">Paso 3: Tu Reporte de Reforestación</h2>
+          <p className="text-muted-foreground">Aquí están los resultados de tu análisis.</p>
         </div>
         <Button variant="outline" onClick={onRestart} className="mt-4 sm:mt-0">
           <RefreshCw className="mr-2 h-4 w-4" />
-          Start New Analysis
+          Comenzar Nuevo Análisis
         </Button>
       </div>
 
@@ -91,8 +91,8 @@ export function ResultsDashboard({ onRestart }: ResultsDashboardProps) {
         <div className="lg:col-span-3 space-y-8">
           <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle>Processed Map</CardTitle>
-              <CardDescription>Highlighted areas are optimized for reforestation.</CardDescription>
+              <CardTitle>Mapa Procesado</CardTitle>
+              <CardDescription>Las áreas resaltadas están optimizadas para la reforestación.</CardDescription>
             </CardHeader>
             <CardContent>
               {forestImage && (
@@ -116,24 +116,24 @@ export function ResultsDashboard({ onRestart }: ResultsDashboardProps) {
           <Card className="shadow-lg">
             <CardHeader>
               <CardTitle className="flex items-center">
-                <Bot className="mr-2 h-6 w-6 text-primary"/> AI-Powered Headline
+                <Bot className="mr-2 h-6 w-6 text-primary"/> Titular Potenciado por IA
               </CardTitle>
-              <CardDescription>Generate a custom headline for your report based on the client's mission.</CardDescription>
+              <CardDescription>Genera un titular personalizado para tu reporte basado en la misión del cliente.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="client-mission" className="font-semibold">Client Mission</Label>
+                <Label htmlFor="client-mission" className="font-semibold">Misión del Cliente</Label>
                 <Textarea
                   id="client-mission"
                   value={clientMission}
                   onChange={(e) => setClientMission(e.target.value)}
-                  placeholder="Enter your organization's environmental mission..."
+                  placeholder="Introduce la misión ambiental de tu organización..."
                   className="mt-2"
                 />
               </div>
               <Button onClick={handleGenerateHeadline} disabled={isGenerating}>
                 {isGenerating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Bot className="mr-2 h-4 w-4" />}
-                Generate Headline
+                Generar Titular
               </Button>
               {headline && (
                 <div className="p-4 bg-secondary/50 rounded-lg border border-primary/20">
@@ -147,19 +147,19 @@ export function ResultsDashboard({ onRestart }: ResultsDashboardProps) {
         <div className="lg:col-span-2 space-y-6">
           <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle>Key Metrics</CardTitle>
-              <CardDescription>Core impact and cost estimates.</CardDescription>
+              <CardTitle>Métricas Clave</CardTitle>
+              <CardDescription>Estimaciones de impacto y costo.</CardDescription>
             </CardHeader>
             <CardContent className="grid grid-cols-2 gap-4">
-              <MetricCard icon={<DollarSign/>} title="Total Cost" value={formatCurrency(metricsData.totalCost)} />
-              <MetricCard icon={<Wind/>} title="CO2 Impact" value={`${formatNumber(metricsData.potentialCO2Impact)} tons`} />
-              <MetricCard icon={<Map/>} title="Optimized Areas" value={formatNumber(metricsData.optimizedAreas)} />
-              <MetricCard icon={<TrendingUp/>} title="Efficiency" value={`${metricsData.efficiency}%`} />
+              <MetricCard icon={<DollarSign/>} title="Costo Total" value={formatCurrency(metricsData.totalCost)} />
+              <MetricCard icon={<Wind/>} title="Impacto CO2" value={`${formatNumber(metricsData.potentialCO2Impact)} tons`} />
+              <MetricCard icon={<Map/>} title="Áreas Optimizadas" value={formatNumber(metricsData.optimizedAreas)} />
+              <MetricCard icon={<TrendingUp/>} title="Eficiencia" value={`${metricsData.efficiency}%`} />
             </CardContent>
           </Card>
           <Button size="lg" className="w-full" onClick={handleExportCsv}>
             <Download className="mr-2 h-5 w-5" />
-            Download Metrics (CSV)
+            Descargar Métricas (CSV)
           </Button>
         </div>
       </div>

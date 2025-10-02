@@ -23,14 +23,14 @@ export function FileUpload({ onStartAnalysis }: FileUploadProps) {
       if (["image/png", "image/jpeg"].includes(selectedFile.type)) {
         setFile(selectedFile);
         toast({
-          title: "Image Selected",
-          description: `You have selected ${selectedFile.name}.`,
+          title: "Imagen Seleccionada",
+          description: `Has seleccionado ${selectedFile.name}.`,
         });
       } else {
         toast({
           variant: "destructive",
-          title: "Invalid File Type",
-          description: "Please upload a .PNG or .JPG image.",
+          title: "Tipo de Archivo Inválido",
+          description: "Por favor, sube una imagen .PNG o .JPG.",
         });
       }
     }
@@ -38,9 +38,9 @@ export function FileUpload({ onStartAnalysis }: FileUploadProps) {
 
   return (
     <div className="flex flex-col items-center text-center p-4">
-      <h2 className="text-3xl font-headline mb-2">Step 1: Upload Your Image</h2>
+      <h2 className="text-3xl font-headline mb-2">Paso 1: Sube tu Imagen</h2>
       <p className="text-muted-foreground mb-8 max-w-2xl">
-        Select a satellite or drone image (.PNG, .JPG) of your area of interest. Our AI will analyze it to identify optimal reforestation zones.
+        Selecciona una imagen satelital o de dron (.PNG, .JPG) de tu área de interés. Nuestra IA la analizará para identificar zonas óptimas de reforestación.
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl">
@@ -52,9 +52,9 @@ export function FileUpload({ onStartAnalysis }: FileUploadProps) {
             <div className="flex flex-col items-center justify-center pt-5 pb-6">
               <UploadCloud className="w-10 h-10 mb-3 text-muted-foreground" />
               <p className="mb-2 text-sm text-muted-foreground">
-                <span className="font-semibold">Click to upload</span> or drag and drop
+                <span className="font-semibold">Haz clic para subir</span> o arrastra y suelta
               </p>
-              <p className="text-xs text-muted-foreground">PNG or JPG</p>
+              <p className="text-xs text-muted-foreground">PNG o JPG</p>
             </div>
             <input id="file-upload" type="file" className="hidden" accept=".png,.jpg,.jpeg" onChange={handleFileChange} />
           </label>
@@ -69,8 +69,8 @@ export function FileUpload({ onStartAnalysis }: FileUploadProps) {
 
         <Card className="overflow-hidden shadow-lg">
           <CardHeader>
-            <CardTitle>Image Preview</CardTitle>
-            <CardDescription>This is the area to be analyzed.</CardDescription>
+            <CardTitle>Vista Previa de la Imagen</CardTitle>
+            <CardDescription>Esta es el área a analizar.</CardDescription>
           </CardHeader>
           {forestImage && (
              <div className="relative aspect-[4/3] w-full">
@@ -92,7 +92,7 @@ export function FileUpload({ onStartAnalysis }: FileUploadProps) {
         onClick={onStartAnalysis}
         disabled={!file}
       >
-        Start Analysis
+        Comenzar Análisis
         <PlayCircle className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
       </Button>
     </div>
